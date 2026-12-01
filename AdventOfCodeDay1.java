@@ -18,7 +18,6 @@ void main() throws IOException {
                             return map;
                         }))
                 .flatMap(map -> map.entrySet().stream())
-
 //                .gather(topN(Map.Entry.comparingByValue())) //uncomment this line for the first solution
                 .gather(topN(Map.Entry.<Integer, Long>comparingByValue().reversed()))
                 .map(Map.Entry::getKey)
