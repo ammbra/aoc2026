@@ -7,10 +7,8 @@ import java.util.stream.Gatherer;
 import java.util.stream.Gatherers;
 
 void main() throws IOException {
-    List<Integer> top3;
     try (var lines = Files.lines(Paths.get("input_example.txt"))) {
-        top3 = lines
-                .map(Integer::parseInt)
+        List<Integer> top3 = lines.map(Integer::parseInt)
                 .gather(Gatherers.fold(
                         () -> new HashMap<Integer, Long>(),
                         (map, id) -> {
