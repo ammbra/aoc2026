@@ -7,8 +7,9 @@ import java.util.stream.Gatherer;
 import java.util.stream.Gatherers;
 
 void main() throws IOException {
+
     try (var lines = Files.lines(Paths.get("input_example.txt"))) {
-        List<Integer> top3 = lines.map(Integer::parseInt)
+        List<Integer> topN = lines.map(Integer::parseInt)
                 .gather(Gatherers.fold(
                         () -> new HashMap<Integer, Long>(),
                         (map, id) -> {
@@ -16,23 +17,23 @@ void main() throws IOException {
                             return map;
                         }))
                 .flatMap(map -> map.entrySet().stream())
-//                .gather(topN(Map.Entry.comparingByValue())) //uncomment this line for the first solution
-                .gather(topN(Map.Entry.<Integer, Long>comparingByValue().reversed()))
+//                .gather(topN(3, Map.Entry.comparingByValue())) //uncomment this line for the first solution
+                .gather(topN(3, Map.Entry.<Integer, Long>comparingByValue().reversed()))
                 .map(Map.Entry::getKey)
                 .toList();
-        IO.println(top3.getFirst() * top3.get(1) * top3.get(2));
+        IO.println(topN.getFirst() * topN.get(1) * topN.get(2));
     }
 }
 
 
-static <T> Gatherer<T, ?, T> topN(Comparator<? super T> comparator) {
+static <T> Gatherer<T, ?, T> topN(int n, Comparator<? super T> comparator) {
 
     return Gatherer.ofSequential(() -> new ArrayList<T>(),
             (list, element, _) -> {
                 list.add(element);
                 list.sort(comparator.reversed());
 
-                if (list.size() > 3) {
+                if (list.size() > n) {
                     list.removeLast();
                 }
 
