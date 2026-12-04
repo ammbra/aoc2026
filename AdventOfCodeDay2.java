@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.lang.IO;
 
 void main() throws IOException {
-    String val = Files.readString(Path.of("input2.txt")).strip();
+    String val = Files.readString(Path.of("input2.txt"));
     int[] lookup = new int[128];
 
     lookup['r'] = 0;
